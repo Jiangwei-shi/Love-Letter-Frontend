@@ -118,7 +118,8 @@ a { color: inherit; text-decoration: none; }
 
 /* The iOS app uses a native TabView, so its web content occupies the space inside that bar. */
 html.ios-native-tabs .site-tab-nav,
-html.ios-native-tabs .site-desktop-links {
+html.ios-native-tabs .site-desktop-links,
+html.ios-native-tabs .site-header-account {
   display: none !important;
 }
 
