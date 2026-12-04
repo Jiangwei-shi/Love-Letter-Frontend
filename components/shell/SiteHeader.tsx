@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Anchor, Box, Group, Text } from '@mantine/core';
-import { IconClock, IconHeart, IconHome2, IconPhoto } from '@tabler/icons-react';
+import { IconClock, IconHeart, IconHome2, IconPhoto, IconUserCircle } from '@tabler/icons-react';
 import UserMenu from '@/shell/UserMenu';
 import { ARCHIVE, serif } from '@/homepage/constants';
 
@@ -27,7 +27,16 @@ const mobileNavItems = [
   { href: '/timeline', label: '时间线', icon: IconClock },
   { href: '/posts', label: '生活记录', icon: IconPhoto },
   { href: '/about', label: '关于我们', icon: IconHeart },
+  { href: '/admin', label: '用户', icon: IconUserCircle },
 ];
+
+function isMobileNavItemActive(href: string, pathname: string) {
+  if (href === '/admin') {
+    return pathname === '/login' || pathname === '/admin' || pathname.startsWith('/admin/');
+  }
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function SiteHeader() {
   const pathname = usePathname() ?? '/';
@@ -115,7 +124,7 @@ export default function SiteHeader() {
       <Box component="nav" className="site-tab-nav" aria-label="主导航" hiddenFrom="md">
         <div className="site-tab-nav-inner">
           {mobileNavItems.map(({ href, label, icon: Icon }) => {
-            const active = href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+            const active = isMobileNavItemActive(href, pathname);
             return (
               <Link
                 key={href}
