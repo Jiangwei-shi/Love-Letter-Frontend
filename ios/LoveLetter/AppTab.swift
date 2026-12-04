@@ -6,6 +6,7 @@ enum AppTab: Int, CaseIterable, Hashable {
     case timeline
     case posts
     case about
+    case account
 
     var title: String {
         switch self {
@@ -13,6 +14,7 @@ enum AppTab: Int, CaseIterable, Hashable {
         case .timeline: return "时间线"
         case .posts: return "生活记录"
         case .about: return "关于我们"
+        case .account: return "我的"
         }
     }
 
@@ -22,6 +24,7 @@ enum AppTab: Int, CaseIterable, Hashable {
         case .timeline: return "clock"
         case .posts: return "photo"
         case .about: return "heart"
+        case .account: return "person.crop.circle"
         }
     }
 
@@ -32,6 +35,7 @@ enum AppTab: Int, CaseIterable, Hashable {
         case .timeline: path = "/timeline"
         case .posts: path = "/posts"
         case .about: path = "/about"
+        case .account: path = "/admin"
         }
         return URL(string: "https://www.yuanyuting.cc\(path)")!
     }
@@ -42,6 +46,7 @@ enum AppTab: Int, CaseIterable, Hashable {
         if path == "/timeline" || path.hasPrefix("/timeline/") { return .timeline }
         if path == "/posts" || path.hasPrefix("/posts/") { return .posts }
         if path == "/about" || path.hasPrefix("/about/") { return .about }
+        if path == "/login" || path == "/admin" || path.hasPrefix("/admin/") { return .account }
         return nil
     }
 }
