@@ -22,16 +22,16 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 991px) {
-  .site-mobile-account {
+  .site-header-account {
     min-width: 0;
     max-width: 44%;
   }
 
-  .site-mobile-account .mantine-Button-root {
+  .site-header-account .mantine-Button-root {
     max-width: 100%;
   }
 
-  .site-mobile-account .mantine-Button-label {
+  .site-header-account .mantine-Button-label {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -114,6 +114,16 @@ a { color: inherit; text-decoration: none; }
     padding-right: calc(84px + env(safe-area-inset-right));
     padding-bottom: 40px;
   }
+}
+
+/* The iOS app uses a native TabView, so its web content occupies the space inside that bar. */
+html.ios-native-tabs .site-tab-nav,
+html.ios-native-tabs .site-desktop-links {
+  display: none !important;
+}
+
+html.ios-native-tabs body:not(:has(.admin-page-root)) .page-content {
+  padding: 88px max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)) !important;
 }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 8px 20px rgba(216, 121, 144, 0.06); }
 .grid { display: grid; gap: 14px; }

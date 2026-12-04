@@ -60,7 +60,7 @@ export default function SiteHeader() {
             </Text>
           </Anchor>
 
-          <Group gap={32} visibleFrom="md" wrap="nowrap" align="center">
+          <Group gap={32} visibleFrom="md" className="site-desktop-links" wrap="nowrap" align="center">
             <Anchor component={Link} href="/timeline" {...navLinkProps}>
               时间线
             </Anchor>
@@ -70,10 +70,9 @@ export default function SiteHeader() {
             <Anchor component={Link} href="/about" {...navLinkProps}>
               关于我们
             </Anchor>
-            <UserMenu />
           </Group>
 
-          <Box hiddenFrom="md" className="site-mobile-account">
+          <Box className="site-header-account">
             <UserMenu />
           </Box>
         </Group>
