@@ -1,17 +1,10 @@
 import SwiftUI
+import UIKit
 
-private struct ThemedTabBar: ViewModifier {
-    let background: Color
-
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if #available(iOS 16.0, *) {
-            content
-                .toolbarBackground(background, for: .tabBar)
-                .toolbarBackground(.visible, for: .tabBar)
-        } else {
-            content
-        }
+private func applyBackground(to controller: UIViewController, color: UIColor) {
+    controller.view.backgroundColor = color
+    for child in controller.children {
+        applyBackground(to: child, color: color)
     }
 }
 
@@ -28,7 +21,6 @@ struct LoveLetterApp: App {
                 TabView(selection: $browser.selectedTab) {
                     ForEach(AppTab.allCases, id: \.self) { tab in
                         WebsiteView(tab: tab, browser: browser)
-                            .modifier(ThemedTabBar(background: appBackground))
                             .tabItem {
                                 Label(tab.title, systemImage: tab.symbol)
                             }
@@ -37,6 +29,17 @@ struct LoveLetterApp: App {
                 }
                 .tint(Color(red: 156 / 255, green: 64 / 255, blue: 80 / 255))
                 .background(appBackground.ignoresSafeArea())
+            }
+            .onAppear {
+                let background = UIColor(red: 250 / 255, green: 249 / 255, blue: 245 / 255, alpha: 1)
+                for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                    for window in scene.windows {
+                        window.backgroundColor = background
+                        if let root = window.rootViewController {
+                            applyBackground(to: root, color: background)
+                        }
+                    }
+                }
             }
         }
     }
