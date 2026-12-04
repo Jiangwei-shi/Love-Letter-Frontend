@@ -35,6 +35,8 @@ struct WebsiteView: UIViewRepresentable {
         webView.isOpaque = false
         webView.backgroundColor = UIColor(red: 250 / 255, green: 249 / 255, blue: 245 / 255, alpha: 1)
         webView.scrollView.contentInsetAdjustmentBehavior = .automatic
+        webView.scrollView.showsVerticalScrollIndicator = false
+        webView.scrollView.showsHorizontalScrollIndicator = false
         browser.register(webView, for: tab)
         return webView
     }

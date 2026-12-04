@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Anchor, Box, Group, Text } from '@mantine/core';
@@ -30,6 +31,39 @@ const mobileNavItems = [
 
 export default function SiteHeader() {
   const pathname = usePathname() ?? '/';
+
+  useEffect(() => {
+    if (!document.documentElement.classList.contains('ios-native-tabs')) return undefined;
+
+    const header = document.querySelector<HTMLElement>('.site-root-header');
+    if (!header) return undefined;
+
+    let lastScrollY = Math.max(0, window.scrollY);
+    let hiddenPixels = 0;
+    let frame = 0;
+
+    const updateHeader = () => {
+      frame = 0;
+      const scrollY = Math.max(0, window.scrollY);
+      const height = header.offsetHeight;
+      hiddenPixels = scrollY === 0
+        ? 0
+        : Math.min(height, Math.max(0, hiddenPixels + scrollY - lastScrollY));
+      header.style.transform = `translate3d(0, ${-hiddenPixels}px, 0)`;
+      lastScrollY = scrollY;
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateHeader);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      header.style.transform = '';
+    };
+  }, [pathname]);
 
   return (
     <>
