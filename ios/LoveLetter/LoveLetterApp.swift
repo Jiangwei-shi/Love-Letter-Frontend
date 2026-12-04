@@ -1,9 +1,21 @@
 import SwiftUI
+import UIKit
 
 @main
 struct LoveLetterApp: App {
     @StateObject private var browser = BrowserRouter()
     private let appBackground = Color(red: 250 / 255, green: 249 / 255, blue: 245 / 255)
+
+    init() {
+        let background = UIColor(red: 250 / 255, green: 249 / 255, blue: 245 / 255, alpha: 1)
+        let tabBar = UITabBarAppearance()
+        tabBar.configureWithOpaqueBackground()
+        tabBar.backgroundColor = background
+        tabBar.shadowColor = .clear
+        UITabBar.appearance().standardAppearance = tabBar
+        UITabBar.appearance().scrollEdgeAppearance = tabBar
+        UITabBar.appearance().backgroundColor = background
+    }
 
     var body: some Scene {
         WindowGroup {
