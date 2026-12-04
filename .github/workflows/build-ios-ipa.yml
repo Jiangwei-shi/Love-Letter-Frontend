@@ -70,9 +70,10 @@ jobs:
           xcrun simctl launch "$device_id" cc.yuanyuting.loveletter
           sleep 20
           mkdir -p build/duo-preview
-          xcrun simctl io "$device_id" screenshot build/duo-preview/iphone-duo.png
+          xcrun simctl io "$device_id" screenshot --display=1 build/duo-preview/outer-display.png
+          xcrun simctl io "$device_id" screenshot --display=3 build/duo-preview/inner-display.png
       - uses: actions/upload-artifact@v4
         with:
           name: LoveLetter-iPhone-Duo-preview
-          path: build/duo-preview/iphone-duo.png
+          path: build/duo-preview/*.png
           if-no-files-found: error
