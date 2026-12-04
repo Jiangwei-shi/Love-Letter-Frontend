@@ -131,3 +131,6 @@ dist
 .pnp.*
 
 .DS_Store
+ios/*.xcodeproj/
+ios/LoveLetter/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+/build/

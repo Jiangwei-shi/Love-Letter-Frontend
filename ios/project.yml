@@ -1,0 +1,25 @@
+name: LoveLetter
+options:
+  minimumXcodeGenVersion: 2.40.0
+targets:
+  LoveLetter:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: LoveLetter
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cc.yuanyuting.loveletter
+        PRODUCT_NAME: LoveLetter
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 情书
+        INFOPLIST_KEY_NSCameraUsageDescription: 拍摄照片并上传到生活记录
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: 选择照片并上传到生活记录
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGNING_ALLOWED: NO

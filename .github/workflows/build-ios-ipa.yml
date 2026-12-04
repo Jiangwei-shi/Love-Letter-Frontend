@@ -1,0 +1,44 @@
+name: 构建 iOS IPA
+
+on:
+  push:
+    paths:
+      - ios/**
+      - public/love.png
+      - .github/workflows/build-ios-ipa.yml
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+      - name: 生成应用图标
+        run: sips -z 1024 1024 public/love.png --out ios/LoveLetter/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+      - name: 生成 Xcode 工程
+        run: xcodegen generate --spec ios/project.yml
+      - name: 编译未签名应用
+        run: |
+          xcodebuild \
+            -project ios/LoveLetter.xcodeproj \
+            -scheme LoveLetter \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: 打包 IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/Build/Products/Release-iphoneos/LoveLetter.app build/ipa/Payload/
+          cd build/ipa
+          zip -qry ../LoveLetter-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LoveLetter-unsigned-ipa
+          path: build/LoveLetter-unsigned.ipa
+          if-no-files-found: error
