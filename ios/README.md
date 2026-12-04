@@ -2,6 +2,8 @@
 
 这是加载 `https://www.yuanyuting.cc/` 的轻量 iOS 应用。网页仍由现有的 Next.js 和 Supabase 服务提供，iPhone 使用时需要联网。站内链接在应用中打开，其他链接交给系统浏览器。登录状态保存在应用自己的 WebKit 数据存储中，与 Safari 的登录状态分开。
 
+构建机使用 iOS 27.1 SDK 或更新版本，让 iPhone Duo 在折叠与展开时使用完整显示区域。网页在外屏和展开横屏使用侧边导航，在展开竖屏使用底部导航；布局根据可用宽高切换，不依赖设备名称。
+
 ## 在没有 Mac 的电脑上构建
 
 1. 将 `ios/` 和 `.github/workflows/build-ios-ipa.yml` 推送到 GitHub 仓库；推送会自动启动构建。如果工作流已经在默认分支，也可以从 **Actions → 构建 iOS IPA → Run workflow** 手动启动。

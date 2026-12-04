@@ -10,13 +10,23 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: xcode-27
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v4
       - name: 安装 XcodeGen
         run: brew install xcodegen
+      - name: 确认 iPhone Duo SDK
+        run: |
+          xcodebuild -version
+          sdk_version=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS SDK: $sdk_version"
+          IFS='.' read -r sdk_major sdk_minor _ <<< "$sdk_version"
+          if (( sdk_major < 27 || (sdk_major == 27 && sdk_minor < 1) )); then
+            echo "iPhone Duo 需要 iOS 27.1 SDK 或更新版本" >&2
+            exit 1
+          fi
       - name: 生成应用图标
         run: sips -z 1024 1024 public/love.png --out ios/LoveLetter/Assets.xcassets/AppIcon.appiconset/AppIcon.png
       - name: 生成 Xcode 工程
